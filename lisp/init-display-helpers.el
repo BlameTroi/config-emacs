@@ -65,9 +65,10 @@
 
 ;; So-long doesn't seem to fit anywhere else.
 
-(use-package so-long
-  :hook
-  (emacs-startup . global-so-long-mode))
+;; Dropping so-long as I want to use line wrapping in org.
+;; (use-package so-long
+;;   :hook
+;;   (emacs-startup . global-so-long-mode))
 
 ;; TODO: These may be useful but they are almost invisible using the
 ;; Acme theme.

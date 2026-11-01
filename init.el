@@ -308,7 +308,7 @@ are skipped or altered.")
 
 (require 'init-org)            ;; because org
 (require 'init-markdown)       ;; can't escape it
-(require 'init-mpages)         ;; a diary of sorts
+;; (require 'init-mpages)         ;; a diary of sorts
 ;; deft? spreadsheet, etc.
 (require 'init-treemacs)       ;; treeview for projects
 (require 'init-dired-sidebar)  ;; directory treeview/navigation
