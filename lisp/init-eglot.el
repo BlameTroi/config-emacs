@@ -25,11 +25,16 @@
               ("C-c c a" . eglot-code-actions)
               ("C-c c o" . eglot-code-actions-organize-imports)
               ("C-c c r" . eglot-rename))
+  :hook
+  (eglot-managed-mode . eglot-inlay-hints-mode)
+  (eglot-managed-mode . (lambda ()
+                          (add-hook 'before-save-hook #'eglot-format nil t)))
   :custom
   ;; log size 0 disables logging
   (eglot-events-buffer-config '(:size 4096 :format short))
   (eglot-autoshutdown t)
-  (eglot-extend-to-xref t))
+  (eglot-extend-to-xref t)
+  (eglot-ignored-server-cpabilities '(:hoverProvider)))
 
 
 

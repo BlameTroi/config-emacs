@@ -22,10 +22,12 @@
 ;; Documentation.
 
 (use-package srfi
-  :ensure t)
+  :ensure t
+  :defer t)
 
 (use-package sicp
-  :ensure t)
+  :ensure t
+  :defer t)
 
 ;; Geiser.
 
@@ -36,6 +38,7 @@
 
 (use-package geiser-guile
   :ensure t
+  :defer t
   :after geiser)
 
 (use-package flymake-guile

@@ -13,7 +13,7 @@
 (defun my/odin-configuration ()
   "Tweak and then start eglot."
   (eglot-ensure)
-  (setq indent-tabs-mode t)
+;;  (setq indent-tabs-mode t)
   ;; For reasons I have not determined, the odin-ts-mode-indent-offset
   ;; value is not being used. tab-width is used instead.
   (setq tab-width odin-ts-mode-indent-offset))

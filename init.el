@@ -338,6 +338,48 @@ are skipped or altered.")
 (require 'init-formatter)  ;; format on save, not lsp formatters
 
 
+;;;;; Advent of Code mode
+
+;; Mode discovered from Reddit.
+;; TODO: factor out to separate init module.
+
+;; Vladimir Kazanov mentioned his `advent-mode' package in
+;; r/adventofcode and it looks quite useful. I have made my
+;; own fork but I don't expect that any of my changes will
+;; be of interest up stream. I like to store the test data
+;; and problem statements in directories parallel to the
+;; worked solutions.
+
+;; See the README for `advent-mode' for setup instructions.
+
+(use-package advent-mode
+  :vc (:url "https://github.com/blametroi/advent-mode")
+  :custom
+  ;; REQUIRED: where your AoC solutions live
+  (advent-root-dir "~/proj/advent-of-code")
+  ;; OPTIONAL: Copy these into each new day directory (absolute or
+  ;; relative to advent-root-dir)
+  ;;
+  ;; Some of these are currently empty and will be replaced during
+  ;; daily setup.
+  (advent-new-files
+   '(
+     "templates/example.txt"      ;; Walkthrough data from puzzle
+     "templates/go.mod"           ;; All github.com/blametroi/solution
+     "templates/input.txt"        ;; downloaded live data
+     "templates/notes.org"        ;; If needed
+     "templates/puzzle.org"       ;; Reformatted from web
+     "templates/solution.go"      ;; These need to be worked out
+     ))
+  ;; OPTIONAL: prefix key for all Advent Mode commands
+  (advent-keymap-prefix "C-c a")
+  :config
+  ;; Enable advent-mode when possible in files under advent-root-dir.
+  ;; Otherwise, advent-mode can be enabled locally using
+  ;; .dir-locals.el.
+  (global-advent-mode 1))
+
+
 ;;;;; Language specific configuration.
 
 (require 'init-c)       ;; it cannae be stopped

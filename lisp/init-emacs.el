@@ -30,10 +30,12 @@
 
   (text-mode . visual-line-mode)
   (text-mode . turn-on-auto-fill)
+  (text-mode . (lambda () (indent-tabs-mode t)))
 
   ;; General program code.
 
   (prog-mode . display-line-numbers-mode)
+  (prog-mode . (lambda () (indent-tabs-mode 0)))
 
   ;; Minibuffer display and behavior.
 
@@ -61,7 +63,8 @@
 
   (user-full-name "Troy Brumley")
   (user-mail-address "BlameTroi@gmail.com")
-  (auth-sources '("~/.authinfo.gpg"))
+  ;; Let's accept the default, which includes ~/.authinfo and ~/.netrc
+  ;; (auth-sources '("~/.authinfo.gpg"))
   (auth-source-cache-expiry nil)
   (initial-scratch-message ";;; So let it be written; So let it be Done.")
 
@@ -79,7 +82,7 @@
   ;; (repeat-mode t)
   (delete-selection-mode t)
   ;; (editorconfig-mode t) ; nope, I don't
-  (indent-tabs-mode t) ; real tabs, default 8 spaces in tab-width
+  ;; (indent-tabs-mode t) ; real tabs, default 8 spaces in tab-width
   (header-line-indent--watch-line-number-width)
   (imenu-auto-rescan t)
   (view-read-only t)
