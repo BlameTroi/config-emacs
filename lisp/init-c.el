@@ -35,7 +35,7 @@
                     "--pch-storage=memory"
                     "--header-insertion=never"
                     "--header-insertion-decorators=0")))
-  (add-hook 'c-ts-mode-hook 'eglot-unsure))
+  (add-hook 'c-ts-mode-hook 'eglot-insure))
 
 (provide 'init-c)
 
