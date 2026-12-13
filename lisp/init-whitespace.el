@@ -13,11 +13,7 @@
 (use-package whitespace
   :diminish
   :custom
-  (whitespace-style '(face tabs tab-mark trailing))
-  (whitespace-display-mappings
-   '((tab-mark 9 [124 9] [92 9]))) ; 124 is the ascii ID for '\|'
-  :custom-face
-  (whitespace-tab ((t (:foreground "#636363"))))
+  (whitespace-style '(face trailing))
   :hook
   (prog-mode . whitespace-mode)
   (before-save . whitespace-cleanup))
